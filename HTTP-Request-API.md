@@ -10,9 +10,9 @@ In general, a command is sent to a particular "child address" of abe sim, and da
 The command asks abe sim to bind the current world state to some variable name.
 
 
-Input: a json object of the structure {'kitchen': <variable name X>}
+Input: a json object of the structure {'kitchen': \<variable name X\>}
 
-Output: a json object of the structure {<variable name X>: <current world state>}
+Output: a json object of the structure {\<variable name X\>: \<current world state\>}
 
     `
     import requests
@@ -30,9 +30,9 @@ Output: a json object of the structure {<variable name X>: <current world state>
 
 This command asks abe sim to bind a particular variable name to an oven in the scene. Optionally, first sets the world state and then queries for an oven.
 
-Input: a json object of structure {'available-oven': <variable name X>, 'kitchen': <kitchen state or null>, 'set-world-state': <boolean; should not be true if kitchen is null>}
+Input: a json object of structure {'available-oven': \<variable name X\>, 'kitchen': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen is null\>}
 
-Output: a json object of structure {<variable name X>: <available oven id>}
+Output: a json object of structure {\<variable name X\>: \<available oven id\>}
 
 
     `

@@ -1,13 +1,19 @@
 Page is a work in progress. Documents currently available commands via the HTTP post interface, together with code snippets to exemplify how to send these requests from python.
 
+
 In general, a command is sent to a particular "child address" of abe sim, and data -- both command arguments and response -- is represented as a json object.
+
 
 ## Retrieve world state
 
+
 The command asks abe sim to bind the current world state to some variable name.
 
+
 Input: a json object of the structure {'kitchen': <variable name X>}
+
 Output: a json object of the structure {<variable name X>: <current world state>}
+
 `
 import requests
 import json

@@ -15,13 +15,13 @@ Input: a json object of the structure {'kitchen': <variable name X>}
 Output: a json object of the structure {<variable name X>: <current world state>}
 
 `
-import requests
-import json
+    import requests
+    import json
 
-dws = {'kitchen': '?kitchen-state-1'}
-r = requests.post("http://localhost:54321/abe-sim-command/to-get-kitchen", data=bytes(json.dumps(dws), "utf-8"))
-worldState = json.loads(r.text)['response']
-worldState.keys()
-worldState['?kitchen-state-1'].keys()
+    dws = {'kitchen': '?kitchen-state-1'}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-get-kitchen", data=bytes(json.dumps(dws), "utf-8"))
+    worldState = json.loads(r.text)['response']
+    worldState.keys()
+    worldState['?kitchen-state-1'].keys()
 `
 

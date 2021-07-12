@@ -12,7 +12,7 @@ The command asks abe sim to bind the current world state to some variable name.
 
 Input: a json object of the structure {'kitchen': \<variable name X\>}
 
-Output: a json object of the structure {\<variable name X\>: \<current world state\>}
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, \response': {\<variable name X\>: \<current world state\>}}
 
     `
     import requests
@@ -25,14 +25,14 @@ Output: a json object of the structure {\<variable name X\>: \<current world sta
     worldState['?kitchen-state-1'].keys()
     `
 
-## Get available oven
+## Get available location
 
 
-This command asks abe sim to bind a particular variable name to an oven in the scene. Optionally, first sets the world state and then queries for an oven.
+This command asks abe sim to bind a particular variable name to a location of a given type (oven, pantry, fridge etc) in the scene. Optionally, first sets the world state and then queries for the location.
 
-Input: a json object of structure {'available-oven': \<variable name X\>, 'kitchen': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen is null\>}
+Input: a json object of structure {'available-location': \<variable name X\>, '': \<location type, must be capitalized, e.g. Oven\>, 'kitchen': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen is null\>}
 
-Output: a json object of structure {\<variable name X\>: \<available oven id\>}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, \response': {\<variable name X\>: \<available location id\>}}
 
 
     `
@@ -47,15 +47,17 @@ Output: a json object of structure {\<variable name X\>: \<available oven id\>}
 
 ## Fetch an object to the counter
 
+
 This command asks abe sim to bring a particular object to the countertop -- the large table next to the sink.
 
 Input: a json object of structure {'object': \<object id\>, 'kitchen-input-state': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen-input-state is null\>}
 
-Output: a json object of structure {'fetched-object': \<equals object id if fetching successful, otherwise null\>, 'kitchen-output-state': \<world state after fetch finishes\>}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, \response': {'fetched-object': \<equals object id if fetching successful, otherwise null\>, 'kitchen-output-state': \<world state after fetch finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually fetch the item!
 
 (Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
     `
     import request
     import json

@@ -68,3 +68,27 @@ Note, it will take a long time to get a response to this request -- as long as t
     response = json.loads(r.text)
     response
     `
+
+## Place an object on some other
+
+
+This command asks abe sim to bring a particular object onto/in some other.
+
+Input: a json object of structure {'input': \<object id\>, 'container': \<destination object id\>, 'kitchen-input-state': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen-input-state is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'inner-container': \<equals input object id if fetching successful, otherwise null\>, 'outer-container': \<destination object id\>, 'kitchen-output-state': \<world state after fetch finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually transport the item!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import request
+    import json
+
+    start = json.loads(open('bake_start_scene.json').read())
+    dpo = {'input': 'bakingTray1', 'container': 'counterTop1', 'kitchen-input-state': start, 'set-world-state': True}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-transfer", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    response
+    `

@@ -30,7 +30,7 @@ Output: a json object of the structure {'status': \<status; is ok if all went we
 
 This command asks abe sim to bind a particular variable name to a location of a given type (oven, pantry, fridge etc) in the scene. Optionally, first sets the world state and then queries for the location.
 
-Input: a json object of structure {'available-location': \<variable name X\>, '': \<location type, must be capitalized, e.g. Oven\>, 'kitchen': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen is null\>}
+Input: a json object of structure {'available-location': \<variable name X\>, 'type': \<location type, must be capitalized, e.g. Oven\>, 'kitchen': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen is null\>}
 
 Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {\<variable name X\>: \<available location id\>}}
 
@@ -39,7 +39,7 @@ Output: a json object of structure {'status': \<status; is ok if all went well\>
     import request
     import json
     
-    go = {'available-location': '?available-oven', 'kitchen': None, 'set-world-state': False}
+    go = {'available-location': '?available-oven', 'type': 'Oven', 'kitchen': None, 'set-world-state': False}
     r = requests.post("http://localhost:54321/abe-sim-command/to-get-location", data=bytes(json.dumps(go), "utf-8"))
     response = json.loads(r.text)
     response

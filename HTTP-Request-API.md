@@ -39,8 +39,8 @@ Output: a json object of structure {'status': \<status; is ok if all went well\>
     import request
     import json
     
-    go = {'available-oven': '?available-oven', 'kitchen': None, 'set-world-state': False}
-    r = requests.post("http://localhost:54321/abe-sim-command/to-get-oven", data=bytes(json.dumps(go), "utf-8"))
+    go = {'available-location': '?available-oven', 'kitchen': None, 'set-world-state': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-get-location", data=bytes(json.dumps(go), "utf-8"))
     response = json.loads(r.text)
     response
     `

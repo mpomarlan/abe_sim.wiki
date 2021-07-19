@@ -36,7 +36,7 @@ Output: a json object of structure {'status': \<status; is ok if all went well\>
 
 
     `
-    import request
+    import requests
     import json
     
     go = {'available-location': '?available-oven', 'type': 'Oven', 'kitchen': None, 'set-world-state': False}
@@ -59,7 +59,7 @@ Note, it will take a long time to get a response to this request -- as long as t
 (Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
 
     `
-    import request
+    import requests
     import json
 
     start = json.loads(open('bake_start_scene.json').read())
@@ -83,7 +83,7 @@ Note, it will take a long time to get a response to this request -- as long as t
 (Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
 
     `
-    import request
+    import requests
     import json
 
     start = json.loads(open('bake_start_scene.json').read())

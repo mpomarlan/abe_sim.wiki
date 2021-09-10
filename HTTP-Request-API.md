@@ -30,7 +30,7 @@ Output: a json object of the structure {'status': \<status; is ok if all went we
 
 This command asks abe sim to bind a particular variable name to a location of a given type (oven, pantry, fridge etc) in the scene. Optionally, first sets the world state and then queries for the location.
 
-Input: a json object of structure {'available-location': \<variable name X\>, 'type': \<location type, must be capitalized, e.g. Oven\>, 'kitchen': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen is null\>}
+Input: a json object of structure {'availableLocation': \<variable name X\>, 'type': \<location type, must be capitalized, e.g. Oven\>, 'kitchen': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchen is null\>}
 
 Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {\<variable name X\>: \<available location id\>}}
 
@@ -39,7 +39,7 @@ Output: a json object of structure {'status': \<status; is ok if all went well\>
     import requests
     import json
     
-    go = {'available-location': '?available-oven', 'type': 'Oven', 'kitchen': None, 'set-world-state': False}
+    go = {'availableLocation': '?available-oven', 'type': 'Oven', 'kitchen': None, 'setWorldState': False}
     r = requests.post("http://localhost:54321/abe-sim-command/to-get-location", data=bytes(json.dumps(go), "utf-8"))
     response = json.loads(r.text)
     response
@@ -50,9 +50,9 @@ Output: a json object of structure {'status': \<status; is ok if all went well\>
 
 This command asks abe sim to bring a particular object to the countertop -- the large table next to the sink.
 
-Input: a json object of structure {'object': \<object id\>, 'kitchen-input-state': \<kitchen state or null\>, 'set-world-state': \<boolean; should not be true if kitchen-input-state is null\>}
+Input: a json object of structure {'object': \<object id\>, 'kitchenInputState': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenInputState is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'fetched-object': \<equals object id if fetching successful, otherwise null\>, 'kitchen-output-state': \<world state after fetch finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'fetchedObject': \<equals object id if fetching successful, otherwise null\>, 'kitchenOutputState': \<world state after fetch finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually fetch the item!
 
@@ -63,7 +63,7 @@ Note, it will take a long time to get a response to this request -- as long as t
     import json
 
     start = json.loads(open('bake_start_scene.json').read())
-    dpo = {'object': 'bakingTray1', 'kitchen-input-state': start, 'set-world-state': True}
+    dpo = {'object': 'bakingTray1', 'kitchenInputState': start, 'setWorldState': True}
     r = requests.post("http://localhost:54321/abe-sim-command/to-fetch", data=bytes(json.dumps(dpo), "utf-8"))
     response = json.loads(r.text)
     response

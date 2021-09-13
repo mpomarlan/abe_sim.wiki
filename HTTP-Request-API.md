@@ -69,3 +69,27 @@ Note, it will take a long time to get a response to this request -- as long as t
     response
     `
 
+
+## Fetch and portion from an object and have the portion on the counter
+
+
+This command results in abe bringing an object (the newContainer) to the counter, and then pouring a portion of the contents of inputContainer. The portion is described by an amount, which is a number giving the portion's mass in grams.
+
+Input: a json object of structure {'newContainer': \<object id\>, 'inputContainer': \<object id\>, 'amount': \<integer: mass in grams\>, 'kitchenInputState': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenInputState is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'outputContainer': \<equals new container id if fetching/portioning successful, otherwise null\>, 'kitchenOutputState': \<world state after fetch finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually fetch the item!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'inputContainer': 'sugarBag', 'newContainer': 'mediumBowl1', 'amount': 134, 'kitchenInputState': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-portion", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+

@@ -3,12 +3,9 @@ Page is a work in progress. Documents currently available commands via the HTTP 
 
 In general, a command is sent to a particular "child address" of abe sim, and data -- both command arguments and response -- is represented as a json object.
 
-
 ## Retrieve world state
 
-
 The command asks abe sim to bind the current world state to some variable name.
-
 
 Input: a json object of the structure {'kitchen': \<variable name X\>}
 
@@ -27,10 +24,9 @@ Output: a json object of the structure {'status': \<status; is ok if all went we
 
 ## Get available location
 
-
 This command asks abe sim to bind a particular variable name to a location of a given type (oven, pantry, fridge etc) in the scene. Optionally, first sets the world state and then queries for the location.
 
-Input: a json object of structure {'availableLocation': \<variable name X\>, 'type': \<location type, must be capitalized, e.g. Oven\>, 'kitchen': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchen is null\>}
+Input: a json object of structure {'availableLocation': \<variable name X\>, 'type': \<location type, must be capitalized, e.g. Oven\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchen is null\>}
 
 Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {\<variable name X\>: \<available location id\>}}
 
@@ -39,7 +35,7 @@ Output: a json object of structure {'status': \<status; is ok if all went well\>
     import requests
     import json
     
-    go = {'availableLocation': '?available-oven', 'type': 'Oven', 'kitchen': None, 'setWorldState': False}
+    go = {'availableLocation': '?available-oven', 'type': 'Oven', 'kitchenStateIn': None, 'setWorldState': False}
     r = requests.post("http://localhost:54321/abe-sim-command/to-get-location", data=bytes(json.dumps(go), "utf-8"))
     response = json.loads(r.text)
     response
@@ -47,12 +43,11 @@ Output: a json object of structure {'status': \<status; is ok if all went well\>
 
 ## Fetch an object to the counter
 
-
 This command asks abe sim to bring a particular object to the countertop -- the large table next to the sink.
 
-Input: a json object of structure {'object': \<object id\>, 'kitchenInputState': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenInputState is null\>}
+Input: a json object of structure {'object': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'fetchedObject': \<equals object id if fetching successful, otherwise null\>, 'kitchenOutputState': \<world state after fetch finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'fetchedObject': \<equals object id if fetching successful, otherwise null\>, 'kitchenStateOut': \<world state after fetch finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually fetch the item!
 
@@ -63,7 +58,7 @@ Note, it will take a long time to get a response to this request -- as long as t
     import json
 
     start = json.loads(open('bake_start_scene.json').read())
-    dpo = {'object': 'bakingTray1', 'kitchenInputState': start, 'setWorldState': True}
+    dpo = {'object': 'bakingTray1', 'kitchenStateIn': start, 'setWorldState': True}
     r = requests.post("http://localhost:54321/abe-sim-command/to-fetch", data=bytes(json.dumps(dpo), "utf-8"))
     response = json.loads(r.text)
     response
@@ -72,12 +67,11 @@ Note, it will take a long time to get a response to this request -- as long as t
 
 ## Fetch and portion from an object and have the portion on the counter
 
+This command results in abe bringing an object (the targetContainer) to the counter, and then pouring a portion of the contents of containerWithIngredient. The portion is described by a quantity, which is a number giving the portion's mass in grams.
 
-This command results in abe bringing an object (the newContainer) to the counter, and then pouring a portion of the contents of inputContainer. The portion is described by an amount, which is a number giving the portion's mass in grams.
+Input: a json object of structure {'targetContainer': \<object id\>, 'containerWithIngredient': \<object id\>, 'quantity': \<integer: mass in grams\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Input: a json object of structure {'newContainer': \<object id\>, 'inputContainer': \<object id\>, 'amount': \<integer: mass in grams\>, 'kitchenInputState': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenInputState is null\>}
-
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'outputContainer': \<equals new container id if fetching/portioning successful, otherwise null\>, 'kitchenOutputState': \<world state after fetch finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'outputContainer': \<equals targetContainer id if fetching/portioning successful, otherwise null\>, 'kitchenStateOut': \<world state after fetch finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually fetch the item!
 
@@ -87,9 +81,140 @@ Note, it will take a long time to get a response to this request -- as long as t
     import requests
     import json
 
-    dpo = {'inputContainer': 'sugarBag', 'newContainer': 'mediumBowl1', 'amount': 134, 'kitchenInputState': None, 'setWorldState': False}
+    dpo = {'containerWithIngredient': 'sugarBag', 'targetContainer': 'mediumBowl1', 'quantity': 134, 'kitchenStateIn': None, 'setWorldState': False}
     r = requests.post("http://localhost:54321/abe-sim-command/to-portion", data=bytes(json.dumps(dpo), "utf-8"))
     response = json.loads(r.text)
     print(response)
     `
 
+## Transfer contents from one movable container to another
+
+This command results in abe bringing an object (the targetContainer) to the counter, and then pouring the contents of containerWithIngredients.
+
+Input: a json object of structure {'targetContainer': \<object id\>, 'containerWithIngredients': \<object id\>, 'quantity': \<integer: mass in grams\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithAllIngredients': \<equals targetContainer id if transferring successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually transfer the contents!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'containerWithInputIngredients': 'mediumBowl1', 'targetContainer': 'mediumBowl3', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-transfer", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Mixing contents into some other substance
+
+This command results in abe using a tool (mixingTool) to mix the contents of an object (the containerWithInputIngredients) such that some new substance is created.
+
+Input: a json object of structure {'containerWithInputIngredients': \<object id\>, 'mixingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMixture': \<equals containerWithIngredients id if mixing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually mix the contents!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'containerWithInputIngredients': 'mediumBowl3', 'mixingTool': 'whisk', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-mix", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Line a container (a baking tray) with some wrapping (a baking paper)
+
+This command results in abe bringing an item (bakingPaper) such that it covers the bottom of the interior of a container (the bakingTray).
+
+Input: a json object of structure {'bakingTray': \<object id\>, 'bakingPaper': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'linedBakingTray': \<equals bakingTray id if lining successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually line the baking tray!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'bakingTray': 'bakingTray1', 'bakingPaper': 'bakingSheet1', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-line", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Shaping a substance into clumps of a particular description
+
+This command results in abe shaping a substance contained in an item (containerWithDough) such that several clumps are formed and placed in a destination container.
+
+Input: a json object of structure {'containerWithDough': \<object id\>, 'destination': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'shapedPortions': \<a list of object ids for the formed clumps if shaping successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually shape the clumps!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'containerWithDough': 'mediumBowl3', 'destination': 'bakingTray1', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-shape", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Baking the contents of a container
+
+This command results in abe baking the contents of an item (thingToBake) using an appliance (oven) and then place the baked container on some destination (inputDestinationContainer).
+
+Input: a json object of structure {'thingToBake': \<object id\>, 'oven': \<object id\>, 'inputDestinationContainer': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingBaked': \<equals thingToBake if baking successful, otherwise null\>, 'outputDestinationContainer': \<equals inputDestinationContainer if baking successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually bake (although baking times will be much shorter than reality)!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'thingToBake': 'bakingTray1', 'oven': 'kitchenStove', 'inputDestinationContainer': 'counterTop', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-bake", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Sprinkling the contents of a container
+
+This command results in abe sprinkling the contents of an item (object) with the contents of another (toppingContainer).
+
+Input: a json object of structure {'object': \<object id\>, 'toppingContainer': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'sprinkledObject': \<equals object if baking successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually sprinkle!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'object': 'bakingTray1', 'toppingContainer': 'sugarShaker', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-sprinkle", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `

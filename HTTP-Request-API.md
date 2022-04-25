@@ -1,7 +1,7 @@
 Page is a work in progress. Documents currently available commands via the HTTP post interface, together with code snippets to exemplify how to send these requests from python.
 
 
-In general, a command is sent to a particular "child address" of abe sim, and data -- both command arguments and response -- is represented as a json object.
+In general, a command is sent to a particular "child address" of abe sim via an HTTP POST request, and data -- both command arguments and response -- is represented as a json object. The "child address" for a command is made of the URL of the server, the string "abe-sim-command", and the command identifier itself. For example, if "http://muhai.com" were the server, a request to retrieve the current simulation state should be sent to "http://muhai.com/abe-sim-command/to-get-kitchen".
 
 ## Retrieve world state
 

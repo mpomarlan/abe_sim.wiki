@@ -500,6 +500,138 @@ Note, it will take a long time to get a response to this request -- as long as t
     print(response)
     `
 
+## Mashing ingredients
+
+This command results in abe using a tool (mashingTool) to mash the contents of an object (the inputIngredient).
+
+Input: a json object of structure {'inputIngredient': \<object id\>, 'mashingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'mashedIngredient': \<equals inputIngredient if mashing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually mash the contents!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'containerWithInputIngredients': 'mediumBowl3', 'mashingTool': 'masher', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-mash", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Grinding ingredients
+
+This command results in abe using a tool (mashingTool) to mash the contents of an object (the inputIngredient).
+
+Input: a json object of structure {'containerWithIngredientsToBeGround': \<object id\>, 'grindingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithGroundIngredients': \<equals containerWithIngredientsToBeGround if grinding successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually grind the contents!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'containerWithIngredientsToBeGround': 'mediumBowl3', 'grindingTool': 'pestle', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-grind", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Flattening ingredients
+
+This command results in abe using a tool (flatteningTool) to flatten several objects (the portion).
+
+Input: a json object of structure {'portion': \<list of object ids\>, 'flatteningTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithFlattenedItems': \<object id of container for portions if flatenning successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually flatten the portions!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'portion': ['doughClump1', 'doughClump2'], 'flatenningTool': 'roller', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-flatten", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Covering a container
+
+This command requests the robot to cover a container (object) with another item (cover).
+
+Input: a json object of structure {'object': \<object id\>, 'cover': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'coveredObject': \<object id of object if covering successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually cover the object!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'object': 'mediumBowl3', 'cover': 'mediumBowlLid1', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-cover", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Uncovering a container
+
+This command requests the robot to uncover a container (object) and then place the cover at some appropriate location.
+
+Input: a json object of structure {'object': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'uncoveredObject': \<object id of object if uncovering successful, otherwise null\>, 'cover': \<object id of cover if successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually uncover the object!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'object': 'mediumBowl3', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-uncover", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Portioning and arranging clumps of a substance
+
+This command requests the robot to take out portions of some portionable substance such as dough, and place the portions on some other container.
+
+Input: a json object of structure {'containerWithDough': \<object id\>, 'destination': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'portions': \<list of object ids of created portions if uncovering successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually portion and arrange the substance!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'object': 'mediumBowl3', 'destination': 'bakingTray1', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-portion-and-arrange", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
 ## Shaping a substance into clumps of a particular description
 
 This command results in abe shaping a substance contained in an item (containerWithDough) such that several clumps are formed and placed in a destination container.
@@ -540,6 +672,93 @@ Note, it will take a long time to get a response to this request -- as long as t
 
     dpo = {'thingToBake': 'bakingTray1', 'oven': 'kitchenStove', 'inputDestinationContainer': 'counterTop', 'kitchenStateIn': None, 'setWorldState': False}
     r = requests.post("http://localhost:54321/abe-sim-command/to-bake", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Boiling the contents of a container
+
+This command results in the robot boiling the contents of an item (thingToBoil) using an appliance (stoveToBoilOn) at a given heatingMode (must be provided in the request but presently does not have an effect) for a particular time (expressed by the timeToBoilQuantity and timeToBoilUnit).
+
+Input: a json object of structure {'thingToBoil': \<object id\>, 'stoveToBoilOn': \<object id\>, 'heatingMode': \<string\>, 'timeToBoilQuantity': \<number\>, 'timeToBoilUnit': \<string\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingBoiled': \<equals thingToBoil if boiling successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually take the item to the place of boiling! The boil time itself however will be fast-forwarded: the simulation time is updated by that interval but without waiting for it to elapse in real time.
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'thingToBoil': 'pot1', 'stoveToBoilOn': 'stove', 'heatingMode': 'simmer', 'timeToBoilQuantity': 30, 'timeToBoilUnit': 'min', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-boil", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+## Frying the contents of a container
+
+This command results in the robot frying the contents of an item (thingToFry) using an appliance (stoveToFryOn) at a given heatingMode (must be provided in the request but presently does not have an effect) for a particular time (expressed by the timeToFryQuantity and timeToFryUnit).
+
+Input: a json object of structure {'thingToFry': \<object id\>, 'stoveToFryOn': \<object id\>, 'heatingMode': \<string\>, 'timeToFryQuantity': \<number\>, 'timeToFryUnit': \<string\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingFried': \<equals thingToFry if frying successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually take the item to the place of frying! The fry time itself however will be fast-forwarded: the simulation time is updated by that interval but without waiting for it to elapse in real time.
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'thingToFry': 'pot1', 'stoveToFryOn': 'stove', 'heatingMode': 'low', 'timeToFryQuantity': 30, 'timeToFryUnit': 'min', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-fry", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Melting the contents of a container
+
+This command results in the robot melting the contents of an item (containerWithInputIngredients) using an appliance (meltingTool) and then stores the container at some appropriate location.
+
+Input: a json object of structure {'containerWithInputIngredients': \<object id\>, 'meltingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMeltedIngredients': \<equals containerWithInputIngredients if melting successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually take the item to the place of melting! The melting time will however be much shorter than it would be in the real world.
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'containerWithInputIngredients': 'pot1', 'meltingTool': 'stove', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-melt", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Washing an item
+
+This command results in the robot washing an object (thingToWash) at a given location (sink) and then storing it at a specified destination (inputDestinationContainer).
+
+Input: a json object of structure {'thingToWash': \<object id\>, 'sink': \<object id\>, 'inputDestinationContainer': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingWashed': \<equals thingToWash if washing successful, otherwise null\>, 'outputDestinationContainer': \<equals inputDestinationContainer if washing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually take the item to the place of washing and then to the container!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'thingToWash': 'broccoli1', 'sink': 'sink', 'inputDestinationContainer': 'mediumBowl3', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-wash", data=bytes(json.dumps(dpo), "utf-8"))
     response = json.loads(r.text)
     print(response)
     `

@@ -300,6 +300,50 @@ Note, it will take a long time to get a response to this request -- as long as t
     print(response)
     `
 
+## Bring to temperature
+
+Instructs the robot to place an item at some appropriate location that would bring the object to a particular temperature (i.e., hot, cold, frozen, or room temperature). In detail, the decision of where to place the object is taken by the robot, based on the given temperature. Above 30 degrees C, in the oven; between 10 and 4, in the refrigerator; below 4, the freezer; otherwise, some storage location in the room.
+
+Input: a json object of structure {'containerWithIngredients': \<object id\>, 'temperatureQuantity': \<number\>, 'temperatureUnit': \<string\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithIngredients': \<equals object id if successful, otherwise null\>, 'kitchenStateOut': \<world state after fetch finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually place the item!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    start = json.loads(open('bake_start_scene.json').read())
+    req = {'containerWithIngredients': 'bakingTray1', 'temperatureQuantity': 150, 'temperatureUnit': 'C', 'kitchenStateIn': start, 'setWorldState': True}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-bring-to-temperature", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    response
+    `
+
+## Wait
+
+Instructs the robot to wait for some amount of time. The simulation time is 'fast-forwarded' until after that time has elapsed. This does not speed up mechanical processes by the physics engine. Rather, it only speeds up the update of temperature variables for objects.
+
+Input: a json object of structure {'timeToWait': \<number\>, 'timeUnit': \<string\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'kitchenStateOut': \<world state after fetch finishes\>}}
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    start = json.loads(open('bake_start_scene.json').read())
+    req = {'timeToWait': 150, 'timeUnit': 's', 'kitchenStateIn': start, 'setWorldState': True}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-wait", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    response
+    `
+
 ## Mixing contents into some other substance
 
 This command results in abe using a tool (mixingTool) to mix the contents of an object (the containerWithInputIngredients) such that some new substance is created.

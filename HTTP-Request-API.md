@@ -366,6 +366,28 @@ Note, it will take a long time to get a response to this request -- as long as t
     print(response)
     `
 
+## Beating contents of an object together until some target mixture is achieved
+
+This command results in abe using a tool to mix the contents of an object (the containerWithIngredients) such that some new substance is created.
+
+Input: a json object of structure {'containerWithIngredients': \<object id\>, 'tool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithIngredientsBeaten': \<equals containerWithInputIngredients id if beating successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually beat the contents!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'containerWithIngredients': 'mediumBowl3', 'tool': 'whisk', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-beat", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
 ## Line a container (a baking tray) with some wrapping (a baking paper)
 
 This command results in abe bringing an item (bakingPaper) such that it covers the bottom of the interior of a container (the bakingTray).

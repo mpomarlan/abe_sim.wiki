@@ -21,6 +21,54 @@ Output: a json object of the structure {'status': \<status; is ok if all went we
     print(simTime)
     `
 
+## Cancel command
+
+This command makes the agent abandon its current task. It will literally drop every item it holds, unless a smart cancel is requested in which case it will first position manipulated items at some appropriate location.
+
+Input: a json object of the structure {'smart': \<boolean; if true then smart cancel, else all manipulated items are immediately dropped\>}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': 'ok'}
+
+    `
+    import requests
+    import json
+
+    req = {'smart': True}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-cancel", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
+## Update avatar
+
+This command updates the human avatar in the simulation, if one is present.
+
+Input: a json object of the structure {'avatarName': \<string\>, 'positionHead': \<list of 3 numbers\>, 'orientationHead': \<list of four numbers\>, 'positionLeft': \<list of 3 numbers\>, 'orientationLeft': \<list of 4 numbers\>, 'velocityLeft': \<list of 3 numbers\>, 'angularVelocityLeft': \<list of 3 numbers\>, 'positionRight': \<list of 3 numbers\>, 'orientationRight': \<list of 4 numbers\>, 'velocityRight': \<list of 3 numbers\>, 'angularVelocityRight': \<list of 3 numbers\>, 'graspLeft': \<list of strings\>, 'graspRight': \<list of strings\>, 'clopenLeft': \<string\>, 'clopenRight': \<string\>, 'objectsToMoveLeft': \<list of strings\>, 'objectsToMoveRight': \<list of strings\>, 'turnLeft': \<list of pairs of strings\>, 'turnRight': \<list of pairs of strings\>}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': 'ok'}
+
+The avatar name is a string that must refer to an object of Bea type existing in the simulation.
+
+The position of the head is a 3D vector in the world frame, but only the x,y components of it will be used. The orientation of the head is a quaternion describing the rotation of the head in the world frame, but only the yaw component will be used.
+
+Positions and orientations of the left/right hands are 3D vectors and quaternions in world frame. The velocities for the hands (both linear and angular) are 3D vectors in the world frame. It is safe to not specify any velocity however, as many VR sensors do not measure velocities.
+
+The grasp lists for the left and right hand are the objects that the human avatar should grasp. Note that the grasp will only be effective if the avatar hand is close enough to the objects.
+
+Clopen flags for the hands describe what, if any, clopening action is being done by the respective program. Possible values are 'open', 'close', and null.
+
+Objects-to-move lists refer to what other objects (apart from the grasped ones) should move with the hands. Useful to move objects inside grasped objects.
+
+Turn lists for the hands contain pairs of form (object name, link name) indicating which objects the hands should turn. 
+
+    `
+    import requests
+    import json
+
+    req = {'avatarName': 'bea', 'positionHead': [0,0,0], 'orientationHead': [0,0,0,1], 'positionLeft': [0,0.2,0.8], 'orientationLeft': [0,0,0,1], 'positionRight': [0,0,0], 'orientationRight': [0,0,0,1], 'graspLeft': [], 'graspRight': ['bowl1'], 'objectsToMoveLeft': [], 'objectsToMoveRight': ['butterParticle1'], 'clopenLeft': 'open', 'clopenRight': None, 'turnLeft': [['oven1', 'temperatureSlider']], 'turnRight': []}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-update-avatar", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
 ## Retrieve world state
 
 The command asks abe sim to bind the current world state to some variable name.

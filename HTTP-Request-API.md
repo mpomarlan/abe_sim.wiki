@@ -3,6 +3,24 @@ Page is a work in progress. Documents currently available commands via the HTTP 
 
 In general, a command is sent to a particular "child address" of abe sim via an HTTP POST request, and data -- both command arguments and response -- is represented as a json object. The "child address" for a command is made of the URL of the server, the string "abe-sim-command", and the command identifier itself. For example, if "http://muhai.com" were the server, a request to retrieve the current simulation state should be sent to "http://muhai.com/abe-sim-command/to-get-kitchen".
 
+## Retrieve simulation time
+
+This command retrieves the time elapsed in the simulation world since its start. This is not the real time -- the simulation may run faster or slower than the real clock.
+
+Input: a json object of the structure {}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': {"time": \<current simulation time\>}}
+
+    `
+    import requests
+    import json
+
+    req = {}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-get-time", data=bytes(json.dumps(req), "utf-8"))
+    simTime = json.loads(r.text)['response']['time']
+    print(simTime)
+    `
+
 ## Retrieve world state
 
 The command asks abe sim to bind the current world state to some variable name.

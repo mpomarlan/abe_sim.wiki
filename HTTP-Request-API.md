@@ -88,6 +88,27 @@ Output: a json object of the structure {'status': \<status; is ok if all went we
     worldState['?kitchen-state-1'].keys()
     `
 
+## Set world state
+
+This command resets the simulation to some other state, i.e. a new collection of objects with their kinematic and custom state variables.
+
+Input: a json object of the structure {'kitchenStateIn': \<state description as would be retrieved from to-get-state\>}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': 'ok'}
+
+    `
+    import requests
+    import json
+
+    dws = {'kitchen': '?kitchen-state-1'}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-get-kitchen", data=bytes(json.dumps(dws), "utf-8"))
+    worldState = json.loads(r.text)['response']['?kitchen-state-1']
+    
+    req = {'kitchenStateIn': worldState}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-set-kitchen", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
 ## Get available location
 
 This command asks abe sim to bind a particular variable name to a location of a given type (oven, pantry, fridge etc) in the scene. Optionally, first sets the world state and then queries for the location.

@@ -374,6 +374,8 @@ Input: a json object of structure {'containerWithIngredients': \<object id\>, 't
 
 Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithIngredientsBeaten': \<equals containerWithInputIngredients id if beating successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
 
+This is effectively a duplicate of to-mix, introduced mostly because both mixing and beating appear as names of similar steps in recipes.
+
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually beat the contents!
 
 (Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
@@ -384,6 +386,94 @@ Note, it will take a long time to get a response to this request -- as long as t
 
     req = {'containerWithIngredients': 'mediumBowl3', 'tool': 'whisk', 'kitchenStateIn': None, 'setWorldState': False}
     r = requests.post("http://localhost:54321/abe-sim-command/to-beat", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Mingling, aka tossing, aka mixing without amalgamation
+
+This command results in abe using a tool (minglingTool) to 'mingle' the contents of an object (the containerWithInputIngredients). In this case no new substance is created -- the items in the container are simply moved around for a while. A use case of this is when tossing salads.
+
+Input: a json object of structure {'containerWithInputIngredients': \<object id\>, 'minglingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMixture': \<equals containerWithIngredients id if mixing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually mix the contents!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'containerWithInputIngredients': 'mediumBowl3', 'minglingTool': 'whisk', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-mingle", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Mashing ingredients
+
+This command results in abe using a tool (mashingTool) to mash the contents of an object (the inputIngredient).
+
+Input: a json object of structure {'inputIngredient': \<object id\>, 'mashingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'mashedIngredient': \<equals inputIngredient if mashing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually mash the contents!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'containerWithInputIngredients': 'mediumBowl3', 'mashingTool': 'masher', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-mash", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Grinding ingredients
+
+This command results in abe using a tool (mashingTool) to mash the contents of an object (the inputIngredient).
+
+Input: a json object of structure {'containerWithIngredientsToBeGround': \<object id\>, 'grindingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithGroundIngredients': \<equals containerWithIngredientsToBeGround if grinding successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually grind the contents!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'containerWithIngredientsToBeGround': 'mediumBowl3', 'grindingTool': 'pestle', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-grind", data=bytes(json.dumps(req), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Flattening ingredients
+
+This command results in abe using a tool (flatteningTool) to flatten several objects (the portion).
+
+Input: a json object of structure {'portion': \<list of object ids\>, 'flatteningTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithFlattenedItems': \<object id of container for portions if flatenning successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually flatten the portions!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    req = {'portion': ['doughClump1', 'doughClump2'], 'flatenningTool': 'roller', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-flatten", data=bytes(json.dumps(req), "utf-8"))
     response = json.loads(r.text)
     print(response)
     `

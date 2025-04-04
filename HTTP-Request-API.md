@@ -196,6 +196,42 @@ Output: a json object of the structure {'status': \<status; is ok if all went we
     print(json.loads(r.text)['response'])
     `
 
+## Get object constants
+
+This command retrieves constants associated to an object: its mass, dispositions, clopenable and turnable links.
+
+Input: a json object of the structure {'object': \<string\>, 'setWorldState': \<boolean\>, 'kitchenStateIn': \<state description such as retrieved from to-get-kitchen\>}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': {'mass': \<number\>, 'dispositions': \<list of strings\>, 'clopenableLinks': \<list of strings\>, 'turnableLinks': \<list of strings\>}}
+
+    `
+    import requests
+    import json
+
+    req = {'object': 'bowl1'}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-get-object-constants", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
+## To get state updates
+
+Retrieves a summary of changes to kinematic states.
+
+Input: json object of form {}
+
+Output: json object of form {'status': \<status; is ok if all went well\>, 'response': {'updates': \<json dictionary\>, 'agentLoad': \<number\>, 'currentCommand': \<string\>, 'abeActions': \<list of string\>}}
+
+The updates dictionary has object names as keys, and the value is a dictionary describing updates to that object. The keys in each update are 'filename' (for the URDF), 'mesh' (for the visual representation), 'customStateVariables', 'joints' (for joint positions), 'position' (for object base position), 'orientation' (for object base orientation). 
+
+    `
+    import requests
+    import json
+
+    req = {}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-get-state-updates", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
 ## Fetch an object to the counter
 
 This command asks abe sim to bring a particular object to the countertop -- the large table next to the sink.

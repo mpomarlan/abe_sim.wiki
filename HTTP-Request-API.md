@@ -284,7 +284,7 @@ This command results in abe bringing an object (the targetContainer) to the coun
 
 Input: a json object of structure {'targetContainer': \<object id\>, 'containerWithIngredients': \<object id\>, 'quantity': \<integer: mass in grams\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithAllIngredients': \<equals targetContainer id if transferring successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithAllIngredients': \<equals targetContainer id if transferring successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually transfer the contents!
 
@@ -350,7 +350,7 @@ This command results in abe using a tool (mixingTool) to mix the contents of an 
 
 Input: a json object of structure {'containerWithInputIngredients': \<object id\>, 'mixingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMixture': \<equals containerWithIngredients id if mixing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMixture': \<equals containerWithIngredients id if mixing successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually mix the contents!
 
@@ -372,7 +372,7 @@ This command results in abe using a tool to mix the contents of an object (the c
 
 Input: a json object of structure {'containerWithIngredients': \<object id\>, 'tool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithIngredientsBeaten': \<equals containerWithInputIngredients id if beating successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithIngredientsBeaten': \<equals containerWithInputIngredients id if beating successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 This is effectively a duplicate of to-mix, introduced mostly because both mixing and beating appear as names of similar steps in recipes.
 
@@ -396,7 +396,7 @@ This command results in abe using a tool (minglingTool) to 'mingle' the contents
 
 Input: a json object of structure {'containerWithInputIngredients': \<object id\>, 'minglingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMixture': \<equals containerWithIngredients id if mixing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMixture': \<equals containerWithIngredients id if mixing successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually mix the contents!
 
@@ -418,7 +418,7 @@ This command results in abe using a tool (mashingTool) to mash the contents of a
 
 Input: a json object of structure {'inputIngredient': \<object id\>, 'mashingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'mashedIngredient': \<equals inputIngredient if mashing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'mashedIngredient': \<equals inputIngredient if mashing successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually mash the contents!
 
@@ -440,7 +440,7 @@ This command results in abe using a tool (mashingTool) to mash the contents of a
 
 Input: a json object of structure {'containerWithIngredientsToBeGround': \<object id\>, 'grindingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithGroundIngredients': \<equals containerWithIngredientsToBeGround if grinding successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithGroundIngredients': \<equals containerWithIngredientsToBeGround if grinding successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually grind the contents!
 
@@ -462,7 +462,7 @@ This command results in abe using a tool (flatteningTool) to flatten several obj
 
 Input: a json object of structure {'portion': \<list of object ids\>, 'flatteningTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithFlattenedItems': \<object id of container for portions if flatenning successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithFlattenedItems': \<object id of container for portions if flatenning successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually flatten the portions!
 
@@ -484,7 +484,7 @@ This command results in abe bringing an item (bakingPaper) such that it covers t
 
 Input: a json object of structure {'bakingTray': \<object id\>, 'bakingPaper': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'linedBakingTray': \<equals bakingTray id if lining successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'linedBakingTray': \<equals bakingTray id if lining successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually line the baking tray!
 
@@ -506,7 +506,7 @@ This command results in abe using a tool (mashingTool) to mash the contents of a
 
 Input: a json object of structure {'inputIngredient': \<object id\>, 'mashingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'mashedIngredient': \<equals inputIngredient if mashing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'mashedIngredient': \<equals inputIngredient if mashing successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually mash the contents!
 
@@ -528,7 +528,7 @@ This command results in abe using a tool (mashingTool) to mash the contents of a
 
 Input: a json object of structure {'containerWithIngredientsToBeGround': \<object id\>, 'grindingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithGroundIngredients': \<equals containerWithIngredientsToBeGround if grinding successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithGroundIngredients': \<equals containerWithIngredientsToBeGround if grinding successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually grind the contents!
 
@@ -550,7 +550,7 @@ This command results in abe using a tool (flatteningTool) to flatten several obj
 
 Input: a json object of structure {'portion': \<list of object ids\>, 'flatteningTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithFlattenedItems': \<object id of container for portions if flatenning successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithFlattenedItems': \<object id of container for portions if flatenning successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually flatten the portions!
 
@@ -572,7 +572,7 @@ This command requests the robot to cover a container (object) with another item 
 
 Input: a json object of structure {'object': \<object id\>, 'cover': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'coveredObject': \<object id of object if covering successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'coveredObject': \<object id of object if covering successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually cover the object!
 
@@ -594,7 +594,7 @@ This command requests the robot to uncover a container (object) and then place t
 
 Input: a json object of structure {'object': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'uncoveredObject': \<object id of object if uncovering successful, otherwise null\>, 'cover': \<object id of cover if successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'uncoveredObject': \<object id of object if uncovering successful, otherwise null\>, 'cover': \<object id of cover if successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually uncover the object!
 
@@ -616,7 +616,7 @@ This command requests the robot to take out portions of some portionable substan
 
 Input: a json object of structure {'containerWithDough': \<object id\>, 'destination': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'portions': \<list of object ids of created portions if uncovering successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'portions': \<list of object ids of created portions if uncovering successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually portion and arrange the substance!
 
@@ -638,7 +638,7 @@ This command results in abe shaping a substance contained in an item (containerW
 
 Input: a json object of structure {'containerWithDough': \<object id\>, 'destination': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'shapedPortions': \<a list of object ids for the formed clumps if shaping successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'shapedPortions': \<a list of object ids for the formed clumps if shaping successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually shape the clumps!
 
@@ -660,7 +660,7 @@ This command results in abe baking the contents of an item (thingToBake) using a
 
 Input: a json object of structure {'thingToBake': \<object id\>, 'oven': \<object id\>, 'inputDestinationContainer': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingBaked': \<equals thingToBake if baking successful, otherwise null\>, 'outputDestinationContainer': \<equals inputDestinationContainer if baking successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingBaked': \<equals thingToBake if baking successful, otherwise null\>, 'outputDestinationContainer': \<equals inputDestinationContainer if baking successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually bake (although baking times will be much shorter than reality)!
 
@@ -682,7 +682,7 @@ This command results in the robot boiling the contents of an item (thingToBoil) 
 
 Input: a json object of structure {'thingToBoil': \<object id\>, 'stoveToBoilOn': \<object id\>, 'heatingMode': \<string\>, 'timeToBoilQuantity': \<number\>, 'timeToBoilUnit': \<string\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingBoiled': \<equals thingToBoil if boiling successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingBoiled': \<equals thingToBoil if boiling successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually take the item to the place of boiling! The boil time itself however will be fast-forwarded: the simulation time is updated by that interval but without waiting for it to elapse in real time.
 
@@ -703,7 +703,7 @@ This command results in the robot frying the contents of an item (thingToFry) us
 
 Input: a json object of structure {'thingToFry': \<object id\>, 'stoveToFryOn': \<object id\>, 'heatingMode': \<string\>, 'timeToFryQuantity': \<number\>, 'timeToFryUnit': \<string\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingFried': \<equals thingToFry if frying successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingFried': \<equals thingToFry if frying successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually take the item to the place of frying! The fry time itself however will be fast-forwarded: the simulation time is updated by that interval but without waiting for it to elapse in real time.
 
@@ -725,7 +725,7 @@ This command results in the robot melting the contents of an item (containerWith
 
 Input: a json object of structure {'containerWithInputIngredients': \<object id\>, 'meltingTool': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMeltedIngredients': \<equals containerWithInputIngredients if melting successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithMeltedIngredients': \<equals containerWithInputIngredients if melting successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually take the item to the place of melting! The melting time will however be much shorter than it would be in the real world.
 
@@ -747,7 +747,7 @@ This command results in the robot washing an object (thingToWash) at a given loc
 
 Input: a json object of structure {'thingToWash': \<object id\>, 'sink': \<object id\>, 'inputDestinationContainer': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingWashed': \<equals thingToWash if washing successful, otherwise null\>, 'outputDestinationContainer': \<equals inputDestinationContainer if washing successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'thingWashed': \<equals thingToWash if washing successful, otherwise null\>, 'outputDestinationContainer': \<equals inputDestinationContainer if washing successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually take the item to the place of washing and then to the container!
 
@@ -769,7 +769,7 @@ This command results in abe sprinkling the contents of an item (object) with the
 
 Input: a json object of structure {'object': \<object id\>, 'toppingContainer': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
 
-Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'sprinkledObject': \<equals object if baking successful, otherwise null\>, 'kitchenStateOut': \<world state after transfer finishes\>}}
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'sprinkledObject': \<equals object if sprinkling successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
 
 Note, it will take a long time to get a response to this request -- as long as the robot needs to actually sprinkle!
 
@@ -781,6 +781,50 @@ Note, it will take a long time to get a response to this request -- as long as t
 
     dpo = {'object': 'bakingTray1', 'toppingContainer': 'sugarShaker', 'kitchenStateIn': None, 'setWorldState': False}
     r = requests.post("http://localhost:54321/abe-sim-command/to-sprinkle", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Flouring a container
+
+This command results in abe flouring an item (containerToFlour) with the contents of another (ingredientToFlourWith).
+
+Input: a json object of structure {'containerToFlour': \<object id\>, 'ingredientToFlourWith': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'flouredContainer': \<equals containerToFlour if flouring successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually flour!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'containerToFlour': 'bakingTray1', 'ingredientToFlourWith': 'flourBag1', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-flour", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Greasing a container
+
+This command results in abe greasing an item (containerToFlour) with the contents of another (ingredientToGreaseWith).
+
+Input: a json object of structure {'containerToGrease': \<object id\>, 'ingredientToGreaseWith': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'greasedContainer': \<equals containerToGrease if greasing successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually grease!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'containerToGrease': 'bakingTray1', 'ingredientToGreaseWith': 'flourBag1', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-flour", data=bytes(json.dumps(dpo), "utf-8"))
     response = json.loads(r.text)
     print(response)
     `

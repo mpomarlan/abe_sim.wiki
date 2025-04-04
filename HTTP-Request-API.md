@@ -128,6 +128,57 @@ Output: a json object of structure {'status': \<status; is ok if all went well\>
     response
     `
 
+## Go to pose
+
+This command asks the abe sim robot to move to a particular position in the world state.
+
+Input: a json object of the structure {'agent': \<string\>, 'position': \<list of 2 numbers\>, 'yaw': \<number\>, 'setWorldState': \<boolean\>, 'kitchenStateIn': \<state description such as retrieved from to-get-kitchen\>}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': 'ok'}
+
+    `
+    import requests
+    import json
+
+    req = {'agent': 'abe', 'position': [0,0], 'yaw': 0}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-go-to-pose", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
+## Set joint position
+
+This command sets a joint on an object to a particular value.
+
+Input: a json object of the structure {'object': \<string\>, 'joint': \<string\>, 'position': \<number\>, 'setWorldState': \<boolean\>, 'kitchenStateIn': \<state description such as retrieved from to-get-kitchen\>}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': 'ok'}
+
+    `
+    import requests
+    import json
+
+    req = {'object': 'abe', 'joint': 'world_y_to_world_yaw', 'yaw': 0}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-set-joint", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
+## Set custom variable
+
+This command sets a custom variable of an object to a particular value.
+
+Input: a json object of the structure {'object': \<string\>, 'varname': \<string or list of strings\>, 'varvalue': \<json object\>, 'setWorldState': \<boolean\>, 'kitchenStateIn': \<state description such as retrieved from to-get-kitchen\>}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': 'ok'}
+
+    `
+    import requests
+    import json
+
+    req = {'object': 'abe', 'varname': 'dummy', 'varvalue': 0}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-set-custom-variable", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
 ## Fetch an object to the counter
 
 This command asks abe sim to bring a particular object to the countertop -- the large table next to the sink.

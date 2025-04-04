@@ -179,6 +179,23 @@ Output: a json object of the structure {'status': \<status; is ok if all went we
     print(json.loads(r.text)['response'])
     `
 
+## Set object pose
+
+This command adjusts the pose of an object.
+
+Input: a json object of the structure {'object': \<string\>, 'position': \<list of 3 numbers\>, 'orientation': \<list of 4 numbers\>, 'setWorldState': \<boolean\>, 'kitchenStateIn': \<state description such as retrieved from to-get-kitchen\>}
+
+Output: a json object of the structure {'status': \<status; is ok if all went well\>, 'response': 'ok'}
+
+    `
+    import requests
+    import json
+
+    req = {'object': 'bowl1', 'position': [0,0,0], 'orientation': [0,0,0,1]}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-set-object-pose", data=bytes(json.dumps(req), "utf-8"))
+    print(json.loads(r.text)['response'])
+    `
+
 ## Fetch an object to the counter
 
 This command asks abe sim to bring a particular object to the countertop -- the large table next to the sink.

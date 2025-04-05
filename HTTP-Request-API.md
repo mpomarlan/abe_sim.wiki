@@ -828,3 +828,157 @@ Note, it will take a long time to get a response to this request -- as long as t
     response = json.loads(r.text)
     print(response)
     `
+
+## Cutting an item
+
+This command results in abe using a cuttingTool to cut an object into a cuttingPattern (currently, this pattern is ignored but should nevertheless be provided).
+
+Input: a json object of structure {'object': \<object id\>, 'cuttingTool': \<object id\>, 'cuttingPattern': \<string\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'cutObject': \<equals object id if action successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually cut the object!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'object': 'broccoli1', 'cuttingTool': 'knife', 'cuttingPattern': 'dice', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-cut", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Peeling an item
+
+This command results in abe using a peelingTool to cut an inputIngredient. The produced peels will be placed in a containerForPeels, and the peeled item into a containerForPeeledIngredient.
+
+Input: a json object of structure {'inputIngredient': \<object id\>, 'peelingTool': \<object id\>, 'containerForPeels': \<object id\>, 'containerForPeeledIngredient': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'peeledIngredient': \<equals containerForPeeledIngredient if action successful, otherwise null\>, 'peelOfIngredient': \<equals containerForPeels if successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually peel the object!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'object': 'onion1', 'peelingTool': 'knife', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-peel", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Seeding an item
+
+This command results in abe using a seedingTool to take out the seeds of an inputIngredient. The produced seeds will be placed in a containerForSeeds, and the seeded item into a containerForSeededIngredient.
+
+Input: a json object of structure {'inputIngredient': \<object id\>, 'seedingTool': \<object id\>, 'containerForSeeds': \<object id\>, 'containerForSeededIngredient': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'seededIngredient': \<equals containerForSeededIngredient if action successful, otherwise null\>, 'seedOfIngredient': \<equals containerForSeeds if successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually remove the seeds the object!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'object': 'cutApple1', 'seedingTool': 'knife', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-seed", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Placing an item
+
+This command results in abe placing an object at a given container. This is a generalization of to-fetch (which always brings the object to the kitchen counter).
+
+Input: a json object of structure {'object': \<object id\>, 'container': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'placedObject': \<equals object if action successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually place the object!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'object': 'cutApple1', 'container': 'bakingTray', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-place", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Transferring items
+
+This command results in abe placing itemsToTransfer on a destination.
+
+Input: a json object of structure {'itemsToTransfer': \<list of object ids\>, 'destination': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'transferredContainer': \<equals destination if action successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually transferring the items!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'itemsToTransfer': ['apple1', 'apple2'], 'destination': 'bakingTray', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-transfer-items", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Refrigerating an item
+
+This command results in abe placing a containerWithIngredients in a refrigerator.
+
+Input: a json object of structure {'containerWithIngredients': \<object id\>, 'refrigerator': \<object id\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'containerWithIngredientsAtTemperature': \<equals containerWithIngredients if action successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually place the object!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'containerWithIngredients': 'mediumBowl3', 'refrigerator': 'refrigerator', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-refrigerate", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
+
+## Preheating the oven
+
+This command results in abe adjust the temperature setting (expressed by quantity and unit) of an oven.
+
+Input: a json object of structure {'oven': \<object id\>, 'quantity': \<number\>, 'unit': \<string\>, 'kitchenStateIn': \<kitchen state or null\>, 'setWorldState': \<boolean; should not be true if kitchenStateIn is null\>}
+
+Output: a json object of structure {'status': \<status; is ok if all went well\>, 'response': {'preheatedOven': \<equals oven if action successful, otherwise null\>, 'kitchenStateOut': \<world state after action finishes\>}}
+
+Note, it will take a long time to get a response to this request -- as long as the robot needs to actually adjust the oven controls!
+
+(Code snippet below assumes you run it in a python instance that was started at the abe_sim/src folder.)
+
+    `
+    import requests
+    import json
+
+    dpo = {'oven': 'oven', 'quantity': 150, 'unit': 'C', 'kitchenStateIn': None, 'setWorldState': False}
+    r = requests.post("http://localhost:54321/abe-sim-command/to-preheat-oven", data=bytes(json.dumps(dpo), "utf-8"))
+    response = json.loads(r.text)
+    print(response)
+    `
